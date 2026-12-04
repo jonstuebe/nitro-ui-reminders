@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/JNewReminderList.hpp>
+#include <NitroReminders/private/JNewReminderList.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
@@ -15,19 +15,19 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::reminders::JNewReminderList> JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JNewReminderList>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::reminders::JNewReminderList> JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JNewReminderList>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::reminders::JNewReminderList::create(JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "title"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "color"))));
+    return margelo::nitro::nitroui::reminders::JNewReminderList::create(JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "title"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "color"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JNewReminderList>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::reminders::JNewReminderList> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JNewReminderList>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::reminders::JNewReminderList> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "title"), JSIConverter<jni::local_ref<jni::JString>>::toJSI(runtime, value->getTitle()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "color"), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::toJSI(runtime, value->getColor()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JNewReminderList>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JNewReminderList>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/RemindersPermissionStatus-Swift.hpp>
-#include <Reminders/private/Reminders-Swift-Cxx-Umbrella.hpp>
+#include <NitroReminders/private/RemindersPermissionStatus-Swift.hpp>
+#include <NitroReminders/private/NitroReminders-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,19 +14,19 @@
 
 namespace margelo::nitro {
 
-  ::Reminders::RemindersPermissionStatus JSIConverter<::Reminders::RemindersPermissionStatus>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroReminders::RemindersPermissionStatus JSIConverter<::NitroReminders::RemindersPermissionStatus>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("undetermined"): return ::Reminders::RemindersPermissionStatus::fromRawValue(0);
-      case hashString("granted"): return ::Reminders::RemindersPermissionStatus::fromRawValue(1);
-      case hashString("denied"): return ::Reminders::RemindersPermissionStatus::fromRawValue(2);
-      case hashString("limited"): return ::Reminders::RemindersPermissionStatus::fromRawValue(3);
+      case hashString("undetermined"): return ::NitroReminders::RemindersPermissionStatus::fromRawValue(0);
+      case hashString("granted"): return ::NitroReminders::RemindersPermissionStatus::fromRawValue(1);
+      case hashString("denied"): return ::NitroReminders::RemindersPermissionStatus::fromRawValue(2);
+      case hashString("limited"): return ::NitroReminders::RemindersPermissionStatus::fromRawValue(3);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum RemindersPermissionStatus - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Reminders::RemindersPermissionStatus>::toJSI(jsi::Runtime& runtime, const ::Reminders::RemindersPermissionStatus& value) {
+  jsi::Value JSIConverter<::NitroReminders::RemindersPermissionStatus>::toJSI(jsi::Runtime& runtime, const ::NitroReminders::RemindersPermissionStatus& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"undetermined">(runtime);
       case 1: return createJSIString<"granted">(runtime);
@@ -37,7 +37,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Reminders::RemindersPermissionStatus>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroReminders::RemindersPermissionStatus>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

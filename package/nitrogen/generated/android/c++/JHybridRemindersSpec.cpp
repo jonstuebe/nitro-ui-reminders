@@ -5,28 +5,28 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/JHybridRemindersSpec.hpp>
+#include <NitroReminders/private/JHybridRemindersSpec.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Reminders/private/JRemindersPermissionResponse.hpp>
+#include <NitroReminders/private/JRemindersPermissionResponse.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Reminders/private/JNativeReminderList.hpp>
+#include <NitroReminders/private/JNativeReminderList.hpp>
 #include <NitroModules/JNIConverter+Array.hpp>
 #include <NitroModules/JSIConverter+JArrayClass.hpp>
-#include <Reminders/private/JNativeReminder.hpp>
-#include <Reminders/private/JRemindersListenerSubscription.hpp>
-#include <Reminders/private/JNewReminderList.hpp>
+#include <NitroReminders/private/JNativeReminder.hpp>
+#include <NitroReminders/private/JRemindersListenerSubscription.hpp>
+#include <NitroReminders/private/JNewReminderList.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
-#include <Reminders/private/JReminderQuery.hpp>
-#include <Reminders/private/JReminderDetails.hpp>
-#include <Reminders/private/JCallback_void.hpp>
+#include <NitroReminders/private/JReminderQuery.hpp>
+#include <NitroReminders/private/JReminderDetails.hpp>
+#include <NitroReminders/private/JCallback_void.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
 #include <memory>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 
-namespace margelo::nitro::app::reminders {
+namespace margelo::nitro::nitroui::reminders {
 
   JHybridRemindersSpec::~JHybridRemindersSpec() = default;
 
@@ -153,10 +153,10 @@ namespace margelo::nitro::app::reminders {
     auto __result = __method(_javaPart, CxxPart::getClass(), id);
     return __result;
   }
-  jni::local_ref<JRemindersListenerSubscription> JHybridRemindersSpec::addChangeListener(const jni::local_ref<JCallback<margelo::nitro::app::reminders::JCallback_void::JavaPart>>& listener) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JRemindersListenerSubscription>(jni::alias_ref<JCallback<margelo::nitro::app::reminders::JCallback_void::JavaPart>> /* listener */)>("addChangeListener");
+  jni::local_ref<JRemindersListenerSubscription> JHybridRemindersSpec::addChangeListener(const jni::local_ref<JCallback<margelo::nitro::nitroui::reminders::JCallback_void::JavaPart>>& listener) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JRemindersListenerSubscription>(jni::alias_ref<JCallback<margelo::nitro::nitroui::reminders::JCallback_void::JavaPart>> /* listener */)>("addChangeListener");
     auto __result = __method(_javaPart, CxxPart::getClass(), listener);
     return __result;
   }
 
-} // namespace margelo::nitro::app::reminders
+} // namespace margelo::nitro::nitroui::reminders

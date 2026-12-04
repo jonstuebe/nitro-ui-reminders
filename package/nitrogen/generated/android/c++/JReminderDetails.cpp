@@ -5,29 +5,29 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/JReminderDetails.hpp>
+#include <NitroReminders/private/JReminderDetails.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Reminders/private/JReminderPriority.hpp>
-#include <Reminders/private/JReminderAlarm.hpp>
+#include <NitroReminders/private/JReminderPriority.hpp>
+#include <NitroReminders/private/JReminderAlarm.hpp>
 #include <NitroModules/JNIConverter+Array.hpp>
 #include <NitroModules/JSIConverter+JArrayClass.hpp>
-#include <Reminders/private/JReminderField.hpp>
+#include <NitroReminders/private/JReminderField.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 #include <NitroModules/JSIHelpers.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::reminders::JReminderDetails> JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JReminderDetails>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::reminders::JReminderDetails> JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JReminderDetails>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::reminders::JReminderDetails::create(JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listId"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "title"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "notes"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "url"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "dueDate"))), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "allDay"))), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "completed"))), JSIConverter<jni::local_ref<JOptional<margelo::nitro::app::reminders::JReminderPriority>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "priority"))), JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::app::reminders::JReminderAlarm>>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "alarms"))), JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::app::reminders::JReminderField>>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "clear"))));
+    return margelo::nitro::nitroui::reminders::JReminderDetails::create(JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listId"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "title"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "notes"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "url"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "dueDate"))), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "allDay"))), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "completed"))), JSIConverter<jni::local_ref<JOptional<margelo::nitro::nitroui::reminders::JReminderPriority>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "priority"))), JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::nitroui::reminders::JReminderAlarm>>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "alarms"))), JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::nitroui::reminders::JReminderField>>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "clear"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JReminderDetails>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::reminders::JReminderDetails> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JReminderDetails>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::reminders::JReminderDetails> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "listId"), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::toJSI(runtime, value->getListId()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "title"), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::toJSI(runtime, value->getTitle()));
@@ -37,17 +37,17 @@ namespace margelo::nitro {
     object.setProperty(runtime, PropNameIDCache::get(runtime, "dueDate"), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::toJSI(runtime, value->getDueDate()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "allDay"), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::toJSI(runtime, value->getAllDay()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "completed"), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::toJSI(runtime, value->getCompleted()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "priority"), JSIConverter<jni::local_ref<JOptional<margelo::nitro::app::reminders::JReminderPriority>>>::toJSI(runtime, value->getPriority()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "alarms"), JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::app::reminders::JReminderAlarm>>>>::toJSI(runtime, value->getAlarms()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "clear"), JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::app::reminders::JReminderField>>>>::toJSI(runtime, value->getClear()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "priority"), JSIConverter<jni::local_ref<JOptional<margelo::nitro::nitroui::reminders::JReminderPriority>>>::toJSI(runtime, value->getPriority()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "alarms"), JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::nitroui::reminders::JReminderAlarm>>>>::toJSI(runtime, value->getAlarms()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "clear"), JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::nitroui::reminders::JReminderField>>>>::toJSI(runtime, value->getClear()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JReminderDetails>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JReminderDetails>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listId"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "title"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "notes"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "url"))) && JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))) && JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "dueDate"))) && JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "allDay"))) && JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "completed"))) && JSIConverter<jni::local_ref<JOptional<margelo::nitro::app::reminders::JReminderPriority>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "priority"))) && JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::app::reminders::JReminderAlarm>>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "alarms"))) && JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::app::reminders::JReminderField>>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "clear")));
+    return JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listId"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "title"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "notes"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "url"))) && JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))) && JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "dueDate"))) && JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "allDay"))) && JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "completed"))) && JSIConverter<jni::local_ref<JOptional<margelo::nitro::nitroui::reminders::JReminderPriority>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "priority"))) && JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::nitroui::reminders::JReminderAlarm>>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "alarms"))) && JSIConverter<jni::local_ref<JOptional<jni::JArrayClass<margelo::nitro::nitroui::reminders::JReminderField>>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "clear")));
   }
 
 } // namespace margelo::nitro

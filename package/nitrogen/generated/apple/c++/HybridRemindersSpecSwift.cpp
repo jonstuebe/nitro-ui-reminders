@@ -5,12 +5,12 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/HybridRemindersSpecSwift.hpp>
+#include <NitroReminders/private/HybridRemindersSpecSwift.hpp>
 #include <NitroModules/SwiftConverter.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <optional>
 
-namespace margelo::nitro::app::reminders {
+namespace margelo::nitro::nitroui::reminders {
 
   std::string HybridRemindersSpecSwift::toString() {
     return SwiftConverter<std::string, swift::String>::fromSwift(_swiftPart.toString());
@@ -28,8 +28,8 @@ namespace margelo::nitro::app::reminders {
     return std::move(__result.value());
   }
 
-  Promise<::Reminders::RemindersPermissionResponse> HybridRemindersSpecSwift::getPermission() {
-    auto __result = withCxxResult<Promise<::Reminders::RemindersPermissionResponse>>([&](void* __outResult) {
+  Promise<::NitroReminders::RemindersPermissionResponse> HybridRemindersSpecSwift::getPermission() {
+    auto __result = withCxxResult<Promise<::NitroReminders::RemindersPermissionResponse>>([&](void* __outResult) {
       return _swiftPart.getPermission(__outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -38,8 +38,8 @@ namespace margelo::nitro::app::reminders {
     return std::move(__result.value());
   }
 
-  Promise<::Reminders::RemindersPermissionResponse> HybridRemindersSpecSwift::requestPermission() {
-    auto __result = withCxxResult<Promise<::Reminders::RemindersPermissionResponse>>([&](void* __outResult) {
+  Promise<::NitroReminders::RemindersPermissionResponse> HybridRemindersSpecSwift::requestPermission() {
+    auto __result = withCxxResult<Promise<::NitroReminders::RemindersPermissionResponse>>([&](void* __outResult) {
       return _swiftPart.requestPermission(__outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -48,8 +48,8 @@ namespace margelo::nitro::app::reminders {
     return std::move(__result.value());
   }
 
-  Promise<::Reminders::SwiftContainer_swift__Array___Reminders__NativeReminderList_> HybridRemindersSpecSwift::getReminderLists() {
-    auto __result = withCxxResult<Promise<::Reminders::SwiftContainer_swift__Array___Reminders__NativeReminderList_>>([&](void* __outResult) {
+  Promise<::NitroReminders::SwiftContainer_swift__Array___NitroReminders__NativeReminderList_> HybridRemindersSpecSwift::getReminderLists() {
+    auto __result = withCxxResult<Promise<::NitroReminders::SwiftContainer_swift__Array___NitroReminders__NativeReminderList_>>([&](void* __outResult) {
       return _swiftPart.getReminderLists(__outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -58,8 +58,8 @@ namespace margelo::nitro::app::reminders {
     return std::move(__result.value());
   }
 
-  Promise<::Reminders::NativeReminderList> HybridRemindersSpecSwift::getDefaultReminderList() {
-    auto __result = withCxxResult<Promise<::Reminders::NativeReminderList>>([&](void* __outResult) {
+  Promise<::NitroReminders::NativeReminderList> HybridRemindersSpecSwift::getDefaultReminderList() {
+    auto __result = withCxxResult<Promise<::NitroReminders::NativeReminderList>>([&](void* __outResult) {
       return _swiftPart.getDefaultReminderList(__outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -68,8 +68,8 @@ namespace margelo::nitro::app::reminders {
     return std::move(__result.value());
   }
 
-  Promise<::Reminders::NativeReminderList> HybridRemindersSpecSwift::createReminderList(const ::Reminders::NewReminderList& list) {
-    auto __result = withCxxResult<Promise<::Reminders::NativeReminderList>>([&](void* __outResult) {
+  Promise<::NitroReminders::NativeReminderList> HybridRemindersSpecSwift::createReminderList(const ::NitroReminders::NewReminderList& list) {
+    auto __result = withCxxResult<Promise<::NitroReminders::NativeReminderList>>([&](void* __outResult) {
       return _swiftPart.createReminderList(list, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -88,8 +88,8 @@ namespace margelo::nitro::app::reminders {
     return std::move(__result.value());
   }
 
-  Promise<::Reminders::SwiftContainer_swift__Array___Reminders__NativeReminder_> HybridRemindersSpecSwift::getReminders(const ::Reminders::ReminderQuery& query) {
-    auto __result = withCxxResult<Promise<::Reminders::SwiftContainer_swift__Array___Reminders__NativeReminder_>>([&](void* __outResult) {
+  Promise<::NitroReminders::SwiftContainer_swift__Array___NitroReminders__NativeReminder_> HybridRemindersSpecSwift::getReminders(const ::NitroReminders::ReminderQuery& query) {
+    auto __result = withCxxResult<Promise<::NitroReminders::SwiftContainer_swift__Array___NitroReminders__NativeReminder_>>([&](void* __outResult) {
       return _swiftPart.getReminders(query, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -98,8 +98,8 @@ namespace margelo::nitro::app::reminders {
     return std::move(__result.value());
   }
 
-  Promise<::Reminders::NativeReminder> HybridRemindersSpecSwift::getReminder(const swift::String& id) {
-    auto __result = withCxxResult<Promise<::Reminders::NativeReminder>>([&](void* __outResult) {
+  Promise<::NitroReminders::NativeReminder> HybridRemindersSpecSwift::getReminder(const swift::String& id) {
+    auto __result = withCxxResult<Promise<::NitroReminders::NativeReminder>>([&](void* __outResult) {
       return _swiftPart.getReminder(id, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -108,8 +108,8 @@ namespace margelo::nitro::app::reminders {
     return std::move(__result.value());
   }
 
-  Promise<::Reminders::NativeReminder> HybridRemindersSpecSwift::createReminder(const ::Reminders::ReminderDetails& details) {
-    auto __result = withCxxResult<Promise<::Reminders::NativeReminder>>([&](void* __outResult) {
+  Promise<::NitroReminders::NativeReminder> HybridRemindersSpecSwift::createReminder(const ::NitroReminders::ReminderDetails& details) {
+    auto __result = withCxxResult<Promise<::NitroReminders::NativeReminder>>([&](void* __outResult) {
       return _swiftPart.createReminder(details, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -118,8 +118,8 @@ namespace margelo::nitro::app::reminders {
     return std::move(__result.value());
   }
 
-  Promise<::Reminders::NativeReminder> HybridRemindersSpecSwift::updateReminder(const swift::String& id, const ::Reminders::ReminderDetails& details) {
-    auto __result = withCxxResult<Promise<::Reminders::NativeReminder>>([&](void* __outResult) {
+  Promise<::NitroReminders::NativeReminder> HybridRemindersSpecSwift::updateReminder(const swift::String& id, const ::NitroReminders::ReminderDetails& details) {
+    auto __result = withCxxResult<Promise<::NitroReminders::NativeReminder>>([&](void* __outResult) {
       return _swiftPart.updateReminder(id, details, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -138,9 +138,9 @@ namespace margelo::nitro::app::reminders {
     return std::move(__result.value());
   }
 
-  ::Reminders::RemindersListenerSubscription HybridRemindersSpecSwift::addChangeListener(const Callback<void()>& listener) {
+  ::NitroReminders::RemindersListenerSubscription HybridRemindersSpecSwift::addChangeListener(const Callback<void()>& listener) {
     auto __result = ([&](const void* listener) {
-      return receiveSwiftResult<::Reminders::RemindersListenerSubscription>([&](const void* __onResult) {
+      return receiveSwiftResult<::NitroReminders::RemindersListenerSubscription>([&](const void* __onResult) {
         return _swiftPart.addChangeListener(listener, __onResult);
       });
     })(std::addressof(listener));
@@ -152,12 +152,12 @@ namespace margelo::nitro::app::reminders {
 
   // Constructor
 
-  ::Reminders::HybridRemindersSpec_cxx HybridRemindersSpecSwift::constructor() {
-    auto __result = ::Reminders::HybridRemindersSpec_cxx::constructor();
+  ::NitroReminders::HybridRemindersSpec_cxx HybridRemindersSpecSwift::constructor() {
+    auto __result = ::NitroReminders::HybridRemindersSpec_cxx::constructor();
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
-    return ::Reminders::HybridRemindersSpec_cxx::fromUnsafe(__result.value());
+    return ::NitroReminders::HybridRemindersSpec_cxx::fromUnsafe(__result.value());
   }
 
   const std::shared_ptr<const HybridClass>& HybridRemindersSpecSwift::Class::get() {
@@ -180,4 +180,4 @@ namespace margelo::nitro::app::reminders {
     return hybridClass;
   }
 
-} // namespace margelo::nitro::app::reminders
+} // namespace margelo::nitro::nitroui::reminders

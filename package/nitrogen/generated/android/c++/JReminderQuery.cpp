@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/JReminderQuery.hpp>
-#include <Reminders/private/JReminderStatus.hpp>
+#include <NitroReminders/private/JReminderQuery.hpp>
+#include <NitroReminders/private/JReminderStatus.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/JNIConverter+Array.hpp>
@@ -20,25 +20,25 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::reminders::JReminderQuery> JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JReminderQuery>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::reminders::JReminderQuery> JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JReminderQuery>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::reminders::JReminderQuery::create(JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JReminderStatus>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))), JSIConverter<jni::local_ref<jni::JArrayClass<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listIds"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "endDate"))));
+    return margelo::nitro::nitroui::reminders::JReminderQuery::create(JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JReminderStatus>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))), JSIConverter<jni::local_ref<jni::JArrayClass<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listIds"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "endDate"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JReminderQuery>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::reminders::JReminderQuery> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JReminderQuery>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::reminders::JReminderQuery> value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "status"), JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JReminderStatus>>::toJSI(runtime, value->getStatus()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "status"), JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JReminderStatus>>::toJSI(runtime, value->getStatus()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "listIds"), JSIConverter<jni::local_ref<jni::JArrayClass<jni::JString>>>::toJSI(runtime, value->getListIds()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "startDate"), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::toJSI(runtime, value->getStartDate()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "endDate"), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::toJSI(runtime, value->getEndDate()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JReminderQuery>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JReminderQuery>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JReminderStatus>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))) && JSIConverter<jni::local_ref<jni::JArrayClass<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listIds"))) && JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))) && JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "endDate")));
+    return JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JReminderStatus>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))) && JSIConverter<jni::local_ref<jni::JArrayClass<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listIds"))) && JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))) && JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "endDate")));
   }
 
 } // namespace margelo::nitro

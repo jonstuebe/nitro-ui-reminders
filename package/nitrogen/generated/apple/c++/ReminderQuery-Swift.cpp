@@ -5,31 +5,31 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/ReminderQuery-Swift.hpp>
-#include <Reminders/private/Reminders-Swift-Cxx-Umbrella.hpp>
+#include <NitroReminders/private/ReminderQuery-Swift.hpp>
+#include <NitroReminders/private/NitroReminders-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Reminders::ReminderQuery JSIConverter<::Reminders::ReminderQuery>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroReminders::ReminderQuery JSIConverter<::NitroReminders::ReminderQuery>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Reminders::ReminderQuery::init_cxx(JSIConverter<::Reminders::ReminderStatus>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))), JSIConverter<swift::Array<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listIds"))), JSIConverter<swift::Optional<double>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))), JSIConverter<swift::Optional<double>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "endDate"))));
+    return ::NitroReminders::ReminderQuery::init_cxx(JSIConverter<::NitroReminders::ReminderStatus>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))), JSIConverter<swift::Array<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listIds"))), JSIConverter<swift::Optional<double>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))), JSIConverter<swift::Optional<double>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "endDate"))));
   }
 
-  jsi::Value JSIConverter<::Reminders::ReminderQuery>::toJSI(jsi::Runtime& runtime, const ::Reminders::ReminderQuery& value) {
+  jsi::Value JSIConverter<::NitroReminders::ReminderQuery>::toJSI(jsi::Runtime& runtime, const ::NitroReminders::ReminderQuery& value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "status"), JSIConverter<::Reminders::ReminderStatus>::toJSI(runtime, value.getStatus_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "status"), JSIConverter<::NitroReminders::ReminderStatus>::toJSI(runtime, value.getStatus_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "listIds"), JSIConverter<swift::Array<swift::String>>::toJSI(runtime, value.getListIds_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "startDate"), JSIConverter<swift::Optional<double>>::toJSI(runtime, value.getStartDate_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "endDate"), JSIConverter<swift::Optional<double>>::toJSI(runtime, value.getEndDate_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Reminders::ReminderQuery>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroReminders::ReminderQuery>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<::Reminders::ReminderStatus>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))) && JSIConverter<swift::Array<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listIds"))) && JSIConverter<swift::Optional<double>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))) && JSIConverter<swift::Optional<double>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "endDate")));
+    return JSIConverter<::NitroReminders::ReminderStatus>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))) && JSIConverter<swift::Array<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "listIds"))) && JSIConverter<swift::Optional<double>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "startDate"))) && JSIConverter<swift::Optional<double>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "endDate")));
   }
 
 } // namespace margelo::nitro

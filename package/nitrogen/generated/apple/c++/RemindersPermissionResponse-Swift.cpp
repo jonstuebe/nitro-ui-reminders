@@ -5,29 +5,29 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/RemindersPermissionResponse-Swift.hpp>
-#include <Reminders/private/Reminders-Swift-Cxx-Umbrella.hpp>
+#include <NitroReminders/private/RemindersPermissionResponse-Swift.hpp>
+#include <NitroReminders/private/NitroReminders-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Reminders::RemindersPermissionResponse JSIConverter<::Reminders::RemindersPermissionResponse>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroReminders::RemindersPermissionResponse JSIConverter<::NitroReminders::RemindersPermissionResponse>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Reminders::RemindersPermissionResponse::init_cxx(JSIConverter<::Reminders::RemindersPermissionStatus>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canAskAgain"))));
+    return ::NitroReminders::RemindersPermissionResponse::init_cxx(JSIConverter<::NitroReminders::RemindersPermissionStatus>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canAskAgain"))));
   }
 
-  jsi::Value JSIConverter<::Reminders::RemindersPermissionResponse>::toJSI(jsi::Runtime& runtime, const ::Reminders::RemindersPermissionResponse& value) {
+  jsi::Value JSIConverter<::NitroReminders::RemindersPermissionResponse>::toJSI(jsi::Runtime& runtime, const ::NitroReminders::RemindersPermissionResponse& value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "status"), JSIConverter<::Reminders::RemindersPermissionStatus>::toJSI(runtime, value.getStatus_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "status"), JSIConverter<::NitroReminders::RemindersPermissionStatus>::toJSI(runtime, value.getStatus_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "canAskAgain"), JSIConverter<bool>::toJSI(runtime, value.getCanAskAgain_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Reminders::RemindersPermissionResponse>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroReminders::RemindersPermissionResponse>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<::Reminders::RemindersPermissionStatus>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))) && JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canAskAgain")));
+    return JSIConverter<::NitroReminders::RemindersPermissionStatus>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))) && JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canAskAgain")));
   }
 
 } // namespace margelo::nitro

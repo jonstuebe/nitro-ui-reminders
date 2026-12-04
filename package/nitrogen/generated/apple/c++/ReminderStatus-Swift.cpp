@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/ReminderStatus-Swift.hpp>
-#include <Reminders/private/Reminders-Swift-Cxx-Umbrella.hpp>
+#include <NitroReminders/private/ReminderStatus-Swift.hpp>
+#include <NitroReminders/private/NitroReminders-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,18 +14,18 @@
 
 namespace margelo::nitro {
 
-  ::Reminders::ReminderStatus JSIConverter<::Reminders::ReminderStatus>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroReminders::ReminderStatus JSIConverter<::NitroReminders::ReminderStatus>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("incomplete"): return ::Reminders::ReminderStatus::fromRawValue(0);
-      case hashString("completed"): return ::Reminders::ReminderStatus::fromRawValue(1);
-      case hashString("all"): return ::Reminders::ReminderStatus::fromRawValue(2);
+      case hashString("incomplete"): return ::NitroReminders::ReminderStatus::fromRawValue(0);
+      case hashString("completed"): return ::NitroReminders::ReminderStatus::fromRawValue(1);
+      case hashString("all"): return ::NitroReminders::ReminderStatus::fromRawValue(2);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum ReminderStatus - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Reminders::ReminderStatus>::toJSI(jsi::Runtime& runtime, const ::Reminders::ReminderStatus& value) {
+  jsi::Value JSIConverter<::NitroReminders::ReminderStatus>::toJSI(jsi::Runtime& runtime, const ::NitroReminders::ReminderStatus& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"incomplete">(runtime);
       case 1: return createJSIString<"completed">(runtime);
@@ -35,7 +35,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Reminders::ReminderStatus>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroReminders::ReminderStatus>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

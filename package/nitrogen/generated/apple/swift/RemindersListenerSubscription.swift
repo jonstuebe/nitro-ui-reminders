@@ -6,7 +6,7 @@
 ///
 
 public import NitroModules
-internal import RemindersAppleCxx
+internal import NitroRemindersAppleCxx
 internal import CxxStdlib
 
 @_expose(Cxx)
@@ -19,11 +19,11 @@ public struct RemindersListenerSubscription: Sendable {
 
   @_spi(NitroCxx)
   public static func init_cxx(_ remove: UnsafeRawPointer) -> Self {
-    return Self(remove: remove.load(as: margelo.nitro.app.reminders.swift_bridge.Callback_void.self))
+    return Self(remove: remove.load(as: margelo.nitro.nitroui.reminders.swift_bridge.Callback_void.self))
   }
 
   @_spi(NitroCxx)
   public borrowing func getRemove_cxx(_ __outResult: UnsafeMutableRawPointer) -> Void {
-    __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Callback_void.self, repeating: self.remove.toCpp(), count: 1)
+    __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Callback_void.self, repeating: self.remove.toCpp(), count: 1)
   }
 }

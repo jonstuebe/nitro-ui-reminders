@@ -5,30 +5,30 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/JRemindersListenerSubscription.hpp>
-#include <Reminders/private/JCallback_void.hpp>
+#include <NitroReminders/private/JRemindersListenerSubscription.hpp>
+#include <NitroReminders/private/JCallback_void.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 #include <NitroModules/JSIHelpers.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::reminders::JRemindersListenerSubscription> JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JRemindersListenerSubscription>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::reminders::JRemindersListenerSubscription> JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JRemindersListenerSubscription>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::reminders::JRemindersListenerSubscription::create(JSIConverter<jni::local_ref<JCallback<margelo::nitro::app::reminders::JCallback_void::JavaPart>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "remove"))));
+    return margelo::nitro::nitroui::reminders::JRemindersListenerSubscription::create(JSIConverter<jni::local_ref<JCallback<margelo::nitro::nitroui::reminders::JCallback_void::JavaPart>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "remove"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JRemindersListenerSubscription>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::reminders::JRemindersListenerSubscription> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JRemindersListenerSubscription>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::reminders::JRemindersListenerSubscription> value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "remove"), JSIConverter<jni::local_ref<JCallback<margelo::nitro::app::reminders::JCallback_void::JavaPart>>>::toJSI(runtime, value->getRemove()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "remove"), JSIConverter<jni::local_ref<JCallback<margelo::nitro::nitroui::reminders::JCallback_void::JavaPart>>>::toJSI(runtime, value->getRemove()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JRemindersListenerSubscription>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JRemindersListenerSubscription>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<JCallback<margelo::nitro::app::reminders::JCallback_void::JavaPart>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "remove")));
+    return JSIConverter<jni::local_ref<JCallback<margelo::nitro::nitroui::reminders::JCallback_void::JavaPart>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "remove")));
   }
 
 } // namespace margelo::nitro

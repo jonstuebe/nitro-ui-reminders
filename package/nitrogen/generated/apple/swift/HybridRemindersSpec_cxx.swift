@@ -6,7 +6,7 @@
 ///
 internal import NitroModules
 internal import CxxStdlib
-internal import RemindersAppleCxx
+internal import NitroRemindersAppleCxx
 internal import NitroModulesAppleCxx
 
 /**
@@ -16,11 +16,11 @@ internal import NitroModulesAppleCxx
 @_expose(Cxx)
 public final class HybridRemindersSpec_cxx {
   /**
-   * The Swift <> C++ bridge's namespace (`margelo::nitro::app::reminders::swift_bridge`)
-   * from `RemindersAppleCxx/RemindersAppleCxx.h`.
+   * The Swift <> C++ bridge's namespace (`margelo::nitro::nitroui::reminders::swift_bridge`)
+   * from `NitroRemindersAppleCxx/NitroRemindersAppleCxx.h`.
    * This contains specialized C++ templates, and C++ helper functions that can be accessed from Swift.
    */
-  public typealias bridge = margelo.nitro.app.reminders.swift_bridge
+  public typealias bridge = margelo.nitro.nitroui.reminders.swift_bridge
 
   /**
    * Holds the Swift implementation of `HybridRemindersSpec`.
@@ -30,7 +30,7 @@ public final class HybridRemindersSpec_cxx {
   /**
    * Holds a weak pointer to the C++ class that wraps the Swift class.
    */
-  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__app__reminders__HybridRemindersSpec_ = .init()
+  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__nitroui__reminders__HybridRemindersSpec_ = .init()
 
   /**
    * Create a new `HybridRemindersSpec_cxx` that wraps the given `HybridRemindersSpec`.
@@ -72,13 +72,13 @@ public final class HybridRemindersSpec_cxx {
    * Gets (or creates) the C++ part of this Hybrid Object.
    * This handle keeps the original native object alive.
    */
-  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__app__reminders__HybridRemindersSpec_ {
+  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__nitroui__reminders__HybridRemindersSpec_ {
     let cached = __cxxPart.lock()
     if cached.use_count() > 0 {
       return cached
     }
-    let value = bridge.create_std__shared_ptr_margelo__nitro__app__reminders__HybridRemindersSpec_(self.toUnsafe())
-    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__app__reminders__HybridRemindersSpec_(value)
+    let value = bridge.create_std__shared_ptr_margelo__nitro__nitroui__reminders__HybridRemindersSpec_(self.toUnsafe())
+    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__nitroui__reminders__HybridRemindersSpec_(value)
     return value
   }
 
@@ -88,7 +88,7 @@ public final class HybridRemindersSpec_cxx {
   // TODO: Remove this adapter and call the instance method directly once
   // https://github.com/swiftlang/swift/pull/92862 is merged and supported by our Swift toolchain.
   @_spi(NitroCxx)
-  public static func getCxxPart(_ value: borrowing HybridRemindersSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__app__reminders__HybridRemindersSpec_ {
+  public static func getCxxPart(_ value: borrowing HybridRemindersSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__nitroui__reminders__HybridRemindersSpec_ {
     return value.getCxxPart()
   }
 
@@ -142,7 +142,7 @@ public final class HybridRemindersSpec_cxx {
   public final func getPermission(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.getPermission()
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise___Reminders__RemindersPermissionResponse.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise___NitroReminders__RemindersPermissionResponse.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -152,7 +152,7 @@ public final class HybridRemindersSpec_cxx {
   public final func requestPermission(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.requestPermission()
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise___Reminders__RemindersPermissionResponse.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise___NitroReminders__RemindersPermissionResponse.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -162,7 +162,7 @@ public final class HybridRemindersSpec_cxx {
   public final func getReminderLists(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.getReminderLists()
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise___Reminders__SwiftContainer_swift__Array___Reminders__NativeReminderList_.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise___NitroReminders__SwiftContainer_swift__Array___NitroReminders__NativeReminderList_.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -172,7 +172,7 @@ public final class HybridRemindersSpec_cxx {
   public final func getDefaultReminderList(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.getDefaultReminderList()
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise___Reminders__NativeReminderList.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise___NitroReminders__NativeReminderList.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -182,7 +182,7 @@ public final class HybridRemindersSpec_cxx {
   public final func createReminderList(list: NewReminderList, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.createReminderList(list: list)
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise___Reminders__NativeReminderList.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise___NitroReminders__NativeReminderList.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -192,7 +192,7 @@ public final class HybridRemindersSpec_cxx {
   public final func deleteReminderList(id: String, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.deleteReminderList(id: id)
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -202,7 +202,7 @@ public final class HybridRemindersSpec_cxx {
   public final func getReminders(query: ReminderQuery, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.getReminders(query: query)
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise___Reminders__SwiftContainer_swift__Array___Reminders__NativeReminder_.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise___NitroReminders__SwiftContainer_swift__Array___NitroReminders__NativeReminder_.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -212,7 +212,7 @@ public final class HybridRemindersSpec_cxx {
   public final func getReminder(id: String, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.getReminder(id: id)
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise___Reminders__NativeReminder.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise___NitroReminders__NativeReminder.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -222,7 +222,7 @@ public final class HybridRemindersSpec_cxx {
   public final func createReminder(details: ReminderDetails, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.createReminder(details: details)
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise___Reminders__NativeReminder.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise___NitroReminders__NativeReminder.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -232,7 +232,7 @@ public final class HybridRemindersSpec_cxx {
   public final func updateReminder(id: String, details: ReminderDetails, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.updateReminder(id: id, details: details)
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise___Reminders__NativeReminder.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise___NitroReminders__NativeReminder.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -242,7 +242,7 @@ public final class HybridRemindersSpec_cxx {
   public final func deleteReminder(id: String, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.deleteReminder(id: id)
-      __outResult.initializeMemory(as: margelo.nitro.app.reminders.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.reminders.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -251,7 +251,7 @@ public final class HybridRemindersSpec_cxx {
 
   public final func addChangeListener(listener: UnsafeRawPointer, __onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try __implementation.addChangeListener(listener: listener.load(as: margelo.nitro.app.reminders.swift_bridge.Callback_void.self))
+      let value = try __implementation.addChangeListener(listener: listener.load(as: margelo.nitro.nitroui.reminders.swift_bridge.Callback_void.self))
       withUnsafePointer(to: value) { pointer in
         margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
       }

@@ -4,14 +4,14 @@ internal import NitroModules
 internal import UIKit
 
 /// Reminders through EventKit, after the reminder half of expo-calendar.
-/// Its own `EKEventStore`, separate from Modules/Calendar's: the two share
+/// Its own `EKEventStore`, separate from any other EventKit module: they share
 /// nothing but the framework, and one store per module keeps them apart.
 /// Reads and writes run on one serial queue, off the main thread.
 ///
 /// Reminders have no write-only access: iOS 17 asks for full access only.
 final class HybridReminders: HybridRemindersSpec {
   private let store = EKEventStore()
-  private let queue = DispatchQueue(label: "app.reminders")
+  private let queue = DispatchQueue(label: "nitroui.reminders")
   private let lock = NSLock()
   private var listeners: [UUID: any Callback<(), Void>] = [:]
   private var observer: (any NSObjectProtocol)?

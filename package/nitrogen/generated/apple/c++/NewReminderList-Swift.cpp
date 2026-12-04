@@ -5,25 +5,25 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/NewReminderList-Swift.hpp>
-#include <Reminders/private/Reminders-Swift-Cxx-Umbrella.hpp>
+#include <NitroReminders/private/NewReminderList-Swift.hpp>
+#include <NitroReminders/private/NitroReminders-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Reminders::NewReminderList JSIConverter<::Reminders::NewReminderList>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroReminders::NewReminderList JSIConverter<::NitroReminders::NewReminderList>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Reminders::NewReminderList::init_cxx(JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "title"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "color"))));
+    return ::NitroReminders::NewReminderList::init_cxx(JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "title"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "color"))));
   }
 
-  jsi::Value JSIConverter<::Reminders::NewReminderList>::toJSI(jsi::Runtime& runtime, const ::Reminders::NewReminderList& value) {
+  jsi::Value JSIConverter<::NitroReminders::NewReminderList>::toJSI(jsi::Runtime& runtime, const ::NitroReminders::NewReminderList& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "title"), JSIConverter<swift::String>::toJSI(runtime, value.getTitle_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "color"), JSIConverter<swift::Optional<swift::String>>::toJSI(runtime, value.getColor_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Reminders::NewReminderList>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroReminders::NewReminderList>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

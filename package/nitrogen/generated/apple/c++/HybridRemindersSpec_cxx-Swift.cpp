@@ -5,24 +5,24 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/HybridRemindersSpec_cxx-Swift.hpp>
-#include <Reminders/private/Reminders-Swift-Cxx-Umbrella.hpp>
-#include <Reminders/private/HybridRemindersSpecSwift.hpp>
+#include <NitroReminders/private/HybridRemindersSpec_cxx-Swift.hpp>
+#include <NitroReminders/private/NitroReminders-Swift-Cxx-Umbrella.hpp>
+#include <NitroReminders/private/HybridRemindersSpecSwift.hpp>
 
 namespace margelo::nitro {
 
-  ::Reminders::HybridRemindersSpec_cxx JSIConverter<::Reminders::HybridRemindersSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::app::reminders::HybridRemindersSpecSwift>>::fromJSI(runtime, value);
-    return ::Reminders::HybridRemindersSpec_cxx::fromUnsafe(margelo::nitro::app::reminders::swift_bridge::get_std__shared_ptr_margelo__nitro__app__reminders__HybridRemindersSpec_(hybridSpec));
+  ::NitroReminders::HybridRemindersSpec_cxx JSIConverter<::NitroReminders::HybridRemindersSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::nitroui::reminders::HybridRemindersSpecSwift>>::fromJSI(runtime, value);
+    return ::NitroReminders::HybridRemindersSpec_cxx::fromUnsafe(margelo::nitro::nitroui::reminders::swift_bridge::get_std__shared_ptr_margelo__nitro__nitroui__reminders__HybridRemindersSpec_(hybridSpec));
   }
 
-  jsi::Value JSIConverter<::Reminders::HybridRemindersSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::Reminders::HybridRemindersSpec_cxx& value) {
-    auto hybridSpec = ::Reminders::HybridRemindersSpec_cxx::getCxxPart(value);
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::reminders::HybridRemindersSpecSwift>>::toJSI(runtime, hybridSpec);
+  jsi::Value JSIConverter<::NitroReminders::HybridRemindersSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroReminders::HybridRemindersSpec_cxx& value) {
+    auto hybridSpec = ::NitroReminders::HybridRemindersSpec_cxx::getCxxPart(value);
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::reminders::HybridRemindersSpecSwift>>::toJSI(runtime, hybridSpec);
   }
 
-  bool JSIConverter<::Reminders::HybridRemindersSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::reminders::HybridRemindersSpecSwift>>::canConvert(runtime, value);
+  bool JSIConverter<::NitroReminders::HybridRemindersSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::reminders::HybridRemindersSpecSwift>>::canConvert(runtime, value);
   }
 
 } // namespace margelo::nitro

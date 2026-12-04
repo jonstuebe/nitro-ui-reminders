@@ -8,13 +8,13 @@
 public import NitroModules
 internal import CxxStdlib
 public import Dispatch
-internal import RemindersAppleCxx
+internal import NitroRemindersAppleCxx
 
-public typealias Promise_void = margelo.nitro.app.reminders.swift_bridge.Promise_void
+public typealias Promise_void = margelo.nitro.nitroui.reminders.swift_bridge.Promise_void
 
 extension Promise_void {
   public typealias T = Void
-  private typealias bridge = margelo.nitro.app.reminders.swift_bridge
+  private typealias bridge = margelo.nitro.nitroui.reminders.swift_bridge
 
   public func __nitroResolve(result: ()) {
     resolve()

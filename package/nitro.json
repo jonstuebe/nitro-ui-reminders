@@ -1,18 +1,19 @@
 {
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "environment": "bare",
   "cxxNamespace": [
-    "app",
+    "nitroui",
     "reminders"
   ],
   "apple": {
-    "moduleName": "Reminders"
+    "moduleName": "NitroReminders"
   },
   "android": {
     "namespace": [
-      "app",
+      "nitroui",
       "reminders"
     ],
-    "cxxLibName": "Reminders"
+    "cxxLibName": "NitroReminders"
   },
   "ignorePaths": [
     "**/node_modules",

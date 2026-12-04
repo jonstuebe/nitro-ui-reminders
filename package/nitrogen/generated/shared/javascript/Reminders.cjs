@@ -12,7 +12,7 @@ let hybridClass
 module.exports = {
   get Reminders() {
     if (hybridClass === undefined) {
-      hybridClass = NitroModules.getHybridClass('app.reminders.Reminders')
+      hybridClass = NitroModules.getHybridClass('nitroui.reminders.Reminders')
     }
     return hybridClass
   },

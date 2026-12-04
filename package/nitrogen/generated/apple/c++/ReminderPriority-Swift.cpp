@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/ReminderPriority-Swift.hpp>
-#include <Reminders/private/Reminders-Swift-Cxx-Umbrella.hpp>
+#include <NitroReminders/private/ReminderPriority-Swift.hpp>
+#include <NitroReminders/private/NitroReminders-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,19 +14,19 @@
 
 namespace margelo::nitro {
 
-  ::Reminders::ReminderPriority JSIConverter<::Reminders::ReminderPriority>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroReminders::ReminderPriority JSIConverter<::NitroReminders::ReminderPriority>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("none"): return ::Reminders::ReminderPriority::fromRawValue(0);
-      case hashString("high"): return ::Reminders::ReminderPriority::fromRawValue(1);
-      case hashString("medium"): return ::Reminders::ReminderPriority::fromRawValue(2);
-      case hashString("low"): return ::Reminders::ReminderPriority::fromRawValue(3);
+      case hashString("none"): return ::NitroReminders::ReminderPriority::fromRawValue(0);
+      case hashString("high"): return ::NitroReminders::ReminderPriority::fromRawValue(1);
+      case hashString("medium"): return ::NitroReminders::ReminderPriority::fromRawValue(2);
+      case hashString("low"): return ::NitroReminders::ReminderPriority::fromRawValue(3);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum ReminderPriority - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Reminders::ReminderPriority>::toJSI(jsi::Runtime& runtime, const ::Reminders::ReminderPriority& value) {
+  jsi::Value JSIConverter<::NitroReminders::ReminderPriority>::toJSI(jsi::Runtime& runtime, const ::NitroReminders::ReminderPriority& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"none">(runtime);
       case 1: return createJSIString<"high">(runtime);
@@ -37,7 +37,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Reminders::ReminderPriority>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroReminders::ReminderPriority>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

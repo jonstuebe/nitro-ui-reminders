@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/ReminderField-Swift.hpp>
-#include <Reminders/private/Reminders-Swift-Cxx-Umbrella.hpp>
+#include <NitroReminders/private/ReminderField-Swift.hpp>
+#include <NitroReminders/private/NitroReminders-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,19 +14,19 @@
 
 namespace margelo::nitro {
 
-  ::Reminders::ReminderField JSIConverter<::Reminders::ReminderField>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroReminders::ReminderField JSIConverter<::NitroReminders::ReminderField>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("notes"): return ::Reminders::ReminderField::fromRawValue(0);
-      case hashString("url"): return ::Reminders::ReminderField::fromRawValue(1);
-      case hashString("startDate"): return ::Reminders::ReminderField::fromRawValue(2);
-      case hashString("dueDate"): return ::Reminders::ReminderField::fromRawValue(3);
+      case hashString("notes"): return ::NitroReminders::ReminderField::fromRawValue(0);
+      case hashString("url"): return ::NitroReminders::ReminderField::fromRawValue(1);
+      case hashString("startDate"): return ::NitroReminders::ReminderField::fromRawValue(2);
+      case hashString("dueDate"): return ::NitroReminders::ReminderField::fromRawValue(3);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum ReminderField - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Reminders::ReminderField>::toJSI(jsi::Runtime& runtime, const ::Reminders::ReminderField& value) {
+  jsi::Value JSIConverter<::NitroReminders::ReminderField>::toJSI(jsi::Runtime& runtime, const ::NitroReminders::ReminderField& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"notes">(runtime);
       case 1: return createJSIString<"url">(runtime);
@@ -37,7 +37,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Reminders::ReminderField>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroReminders::ReminderField>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

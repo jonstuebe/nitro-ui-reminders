@@ -5,21 +5,21 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/RemindersListenerSubscription-Swift.hpp>
-#include <Reminders/private/Reminders-Swift-Cxx-Umbrella.hpp>
+#include <NitroReminders/private/RemindersListenerSubscription-Swift.hpp>
+#include <NitroReminders/private/NitroReminders-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <memory>
 
 namespace margelo::nitro {
 
-  ::Reminders::RemindersListenerSubscription JSIConverter<::Reminders::RemindersListenerSubscription>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroReminders::RemindersListenerSubscription JSIConverter<::NitroReminders::RemindersListenerSubscription>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
     auto __remove = JSIConverter<Callback<void()>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "remove")));
-    return ::Reminders::RemindersListenerSubscription::init_cxx(std::addressof(__remove));
+    return ::NitroReminders::RemindersListenerSubscription::init_cxx(std::addressof(__remove));
   }
 
-  jsi::Value JSIConverter<::Reminders::RemindersListenerSubscription>::toJSI(jsi::Runtime& runtime, const ::Reminders::RemindersListenerSubscription& value) {
+  jsi::Value JSIConverter<::NitroReminders::RemindersListenerSubscription>::toJSI(jsi::Runtime& runtime, const ::NitroReminders::RemindersListenerSubscription& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "remove"), JSIConverter<Callback<void()>>::toJSI(runtime, makeCxxValue<Callback<void()>>([&](void* __outResult) {
       value.getRemove_cxx(__outResult);
@@ -27,7 +27,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::Reminders::RemindersListenerSubscription>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroReminders::RemindersListenerSubscription>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

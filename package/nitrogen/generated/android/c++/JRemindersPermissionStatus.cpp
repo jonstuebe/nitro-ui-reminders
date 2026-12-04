@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Reminders/private/JRemindersPermissionStatus.hpp>
+#include <NitroReminders/private/JRemindersPermissionStatus.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::reminders::JRemindersPermissionStatus> JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JRemindersPermissionStatus>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::reminders::JRemindersPermissionStatus::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::nitroui::reminders::JRemindersPermissionStatus> JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JRemindersPermissionStatus>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::reminders::JRemindersPermissionStatus::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::app::reminders::JRemindersPermissionStatus> JSIConverter<jni::alias_ref<margelo::nitro::app::reminders::JRemindersPermissionStatus>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::reminders::JRemindersPermissionStatus::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::nitroui::reminders::JRemindersPermissionStatus> JSIConverter<jni::alias_ref<margelo::nitro::nitroui::reminders::JRemindersPermissionStatus>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::reminders::JRemindersPermissionStatus::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JRemindersPermissionStatus>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JRemindersPermissionStatus>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("undetermined"): return 0;
@@ -32,7 +32,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JRemindersPermissionStatus>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::reminders::JRemindersPermissionStatus> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JRemindersPermissionStatus>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::reminders::JRemindersPermissionStatus> value) {
     switch (value->value()) {
       case 0: return createJSIString<"undetermined">(runtime);
       case 1: return createJSIString<"granted">(runtime);
@@ -43,7 +43,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::reminders::JRemindersPermissionStatus>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::reminders::JRemindersPermissionStatus>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {
