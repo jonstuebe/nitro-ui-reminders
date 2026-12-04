@@ -21,7 +21,15 @@ import {
   type PermissionResponse,
   type Reminder
 } from 'nitro-ui-reminders'
-import { ScrollView, TapGestureRecognizer, Text, useColorScheme, View } from 'nitro-ui-renderer'
+import {
+  ScrollView,
+  ScrollViewContent,
+  TapGestureRecognizer,
+  Text,
+  useColorScheme,
+  useSafeAreaInsets,
+  View
+} from 'nitro-ui-renderer'
 
 const time = (date: Date) => date.toTimeString().slice(0, 5)
 const day = (date: Date) => date.toDateString().slice(0, 10)
@@ -77,6 +85,7 @@ function Section({ title }: { title: string }) {
 
 export function App() {
   const colorScheme = useColorScheme()
+  const insets = useSafeAreaInsets()
   const label = colorScheme === 'dark' ? 'white' : 'black'
   const [lines, setLines] = useState<string[]>([])
   const [available, setAvailable] = useState<boolean>()
@@ -138,7 +147,9 @@ export function App() {
 
   return (
     <ScrollView layout={{ flex: 1 }}>
-      <View layout={{ padding: 20, gap: 10 }}>
+      <ScrollViewContent
+        layout={{ paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20, paddingHorizontal: 20, gap: 10 }}
+      >
         <Text fontSize={28} color={label}>Reminders</Text>
         <Text fontSize={15} color="#8E8E93">
           EventKit on iOS. Android has no reminders store, so every action there fails with Unsupported. Outcomes
@@ -306,7 +317,7 @@ export function App() {
             return `Unexpectedly created ${describeReminder(reminder)}.`
           })}
         />
-      </View>
+      </ScrollViewContent>
     </ScrollView>
   )
 }
