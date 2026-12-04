@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "Reminders": {
+      "android": {
+        "implementation": {
+          "className": "HybridReminders"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridReminders"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}
