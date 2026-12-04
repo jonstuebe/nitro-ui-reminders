@@ -10,12 +10,14 @@ import {
   deleteReminderAsync,
   deleteReminderListAsync,
   getDefaultReminderListAsync,
+  getPermissionsAsync,
   getReminderAsync,
   getReminderListsAsync,
   getRemindersAsync,
   getRemindersPermissionsAsync,
   isAvailableAsync,
   RemindersError,
+  requestPermissionsAsync,
   requestRemindersPermissionsAsync,
   updateReminderAsync,
   type PermissionResponse,
@@ -41,6 +43,7 @@ const describeReminder = (reminder: Reminder) =>
   (reminder.priority !== 'none' ? `, ${reminder.priority} priority` : '') +
   (reminder.alarms.length > 0 ? `, ${reminder.alarms.length} alarm${reminder.alarms.length > 1 ? 's' : ''}` : '') +
   (reminder.url ? ', with URL' : '') +
+  (reminder.notes ? ', with notes' : '') +
   (reminder.completed ? `, done${reminder.completionDate ? ` ${time(reminder.completionDate)}` : ''}` : '')
 
 /** `days` from today at `hour`:00 local time. */
@@ -90,6 +93,7 @@ export function App() {
   const [lines, setLines] = useState<string[]>([])
   const [available, setAvailable] = useState<boolean>()
   const [watching, setWatching] = useState(false)
+  const [listening, setListening] = useState(true)
   const [changes, setChanges] = useState(0)
   const [listId, setListId] = useState<string>()
   const [reminderId, setReminderId] = useState<string>()
@@ -123,20 +127,22 @@ export function App() {
 
   // Watch for changes while the app has access.
   useEffect(() => {
-    if (!watching) return undefined
+    if (!watching || !listening) return undefined
     try {
       return addRemindersChangeListener(() => setChanges((count) => count + 1))
     } catch (error) {
       log(`Change listener: ${describeError(error)}`)
       return undefined
     }
-  }, [watching, log])
+  }, [watching, listening, log])
 
-  const access = (request: boolean) =>
+  const access = (request: boolean, alias = false) =>
     run('Access', async () => {
-      const response = request ? await requestRemindersPermissionsAsync() : await getRemindersPermissionsAsync()
+      const response = request
+        ? await (alias ? requestPermissionsAsync : requestRemindersPermissionsAsync)()
+        : await (alias ? getPermissionsAsync : getRemindersPermissionsAsync)()
       setWatching(response.granted)
-      return `${request ? 'Requested' : 'Checked'} access: ${describePermission(response)}.`
+      return `${request ? 'Requested' : 'Checked'} access${alias ? ' (alias)' : ''}: ${describePermission(response)}.`
     })
 
   const withReminder = (handler: (id: string) => () => void) => (reminderId === undefined ? undefined : handler(reminderId))
@@ -158,8 +164,10 @@ export function App() {
         <Text fontSize={15} color={label}>
           {available === false
             ? 'Unavailable on this platform.'
-            : watching
+            : watching && listening
             ? `Watching for changes: ${changes} so far.`
+            : watching
+            ? `Stopped watching: ${changes} changes seen.`
             : 'Not watching for changes (needs access).'}
         </Text>
         <View layout={{ marginVertical: 6, gap: 4 }}>
@@ -177,6 +185,15 @@ export function App() {
         />
         <Button label="Check access" onPress={access(false)} />
         <Button label="Request access" onPress={access(true)} />
+        <Button label="Check access (alias)" onPress={access(false, true)} />
+        <Button label="Request access (alias)" onPress={access(true, true)} />
+        <Button
+          label={listening ? 'Stop watching for changes' : 'Start watching for changes'}
+          onPress={() => {
+            setListening((current) => !current)
+            log(listening ? 'Removed the change listener.' : 'Added the change listener.')
+          }}
+        />
 
         <Section title="Lists" />
         <Button
@@ -262,6 +279,23 @@ export function App() {
           })}
         />
         <Button
+          label="List all reminders"
+          onPress={run('All', async () => {
+            const reminders = await getRemindersAsync({
+              status: 'all',
+              ...(listId !== undefined ? { listIds: [listId] } : {})
+            })
+            return [`All: ${reminders.length}.`, ...reminders.slice(0, 6).map((r) => `  ${describeReminder(r)}`)]
+          })}
+        />
+        <Button
+          label="List incomplete due in the next 3 days"
+          onPress={run('Due soon', async () => {
+            const reminders = await getRemindersAsync({ startDate: at(0, 0), endDate: at(3, 0) })
+            return [`Due in 3 days: ${reminders.length}.`, ...reminders.slice(0, 6).map((r) => `  ${describeReminder(r)}`)]
+          })}
+        />
+        <Button
           label="Get the reminder"
           onPress={withReminder((id) => run('Get reminder', async () => `Got ${describeReminder(await getReminderAsync(id))}.`))}
         />
@@ -269,6 +303,18 @@ export function App() {
           label="Complete the reminder"
           onPress={withReminder((id) =>
             run('Complete', async () => saved('Completed', await updateReminderAsync(id, { completed: true })))
+          )}
+        />
+        <Button
+          label="Uncomplete the reminder"
+          onPress={withReminder((id) =>
+            run('Uncomplete', async () => saved('Uncompleted', await updateReminderAsync(id, { completed: false })))
+          )}
+        />
+        <Button
+          label="Clear the notes and due date"
+          onPress={withReminder((id) =>
+            run('Clear', async () => saved('Cleared', await updateReminderAsync(id, { notes: null, dueDate: null })))
           )}
         />
         <Button
@@ -315,6 +361,48 @@ export function App() {
           onPress={run('Backwards reminder', async () => {
             const reminder = await createReminderAsync({ title: 'Backwards', startDate: at(2, 9), dueDate: at(1, 9) })
             return `Unexpectedly created ${describeReminder(reminder)}.`
+          })}
+        />
+        <Button
+          label="Create a reminder without a title (fails)"
+          onPress={run('No title', async () => `Unexpectedly created ${describeReminder(await createReminderAsync({ title: '  ' }))}.`)}
+        />
+        <Button
+          label="Create a reminder with a bad URL (fails)"
+          onPress={run('Bad URL', async () =>
+            `Unexpectedly created ${describeReminder(await createReminderAsync({ title: 'Bad URL', url: 'not a url' }))}.`)}
+        />
+        <Button
+          label="Update a missing reminder (fails)"
+          onPress={run('Update missing', async () =>
+            `Unexpectedly updated ${describeReminder(await updateReminderAsync('missing-reminder', { title: 'x' }))}.`)}
+        />
+        <Button
+          label="Delete a missing reminder (fails)"
+          onPress={run('Delete missing', async () => {
+            await deleteReminderAsync('missing-reminder')
+            return 'Unexpectedly deleted a missing reminder.'
+          })}
+        />
+        <Button
+          label="Create a list with a bad color (fails)"
+          onPress={run('Bad color', async () => {
+            const list = await createReminderListAsync({ title: 'Bad color', color: 'purple' })
+            return `Unexpectedly created list "${list.title}".`
+          })}
+        />
+        <Button
+          label="Delete a missing list (fails)"
+          onPress={run('Delete missing list', async () => {
+            await deleteReminderListAsync('missing-list')
+            return 'Unexpectedly deleted a missing list.'
+          })}
+        />
+        <Button
+          label="List with a backwards range (fails)"
+          onPress={run('Backwards range', async () => {
+            const reminders = await getRemindersAsync({ startDate: at(2, 0), endDate: at(0, 0) })
+            return `Unexpectedly listed ${reminders.length}.`
           })}
         />
       </ScrollViewContent>
